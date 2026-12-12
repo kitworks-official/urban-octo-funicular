@@ -1,9 +1,10 @@
 const clips = [
-  { title: 'Взгляд в центр', file: 'взгляд в центр.mp4' },
-  { title: 'Взгляд вправо', file: 'взгляд вправо.mp4' },
-  { title: 'Поворот влево', file: 'поворот влево.mp4' },
-  { title: 'Вверх', file: 'вверх.mp4' },
-  { title: 'Вниз', file: 'вниз.mp4' }
+  { title: 'Взгляд в центр', file: 'взгляд в центр.mp4', thumbnail: 1 },
+  { title: 'Взгляд вправо', file: 'взгляд вправо.mp4', thumbnail: 2 },
+  { title: 'Поворот влево', file: 'поворот влево.mp4', thumbnail: 3 },
+  { title: 'Поворот направо', file: 'поворот влево.mp4', thumbnail: 3, mirrored: true },
+  { title: 'Вверх', file: 'вверх.mp4', thumbnail: 4 },
+  { title: 'Вниз', file: 'вниз.mp4', thumbnail: 5 }
 ];
 const video = document.querySelector('#video');
 const list = document.querySelector('#clips');
@@ -29,6 +30,7 @@ function selectClip(index) {
     video.src = clips[index].file;
     video.load();
   }
+  video.classList.toggle('mirrored', Boolean(clips[index].mirrored));
   [...list.children].forEach((button, i) => {
     button.classList.toggle('active', i === index);
     button.setAttribute('aria-pressed', String(i === index));
@@ -40,7 +42,8 @@ clips.forEach((clip, index) => {
   button.type = 'button';
   button.className = 'clip';
   const thumbnail = document.createElement('img');
-  thumbnail.src = `thumbnails/${index + 1}.jpg`;
+  thumbnail.src = `thumbnails/${clip.thumbnail}.jpg`;
+  thumbnail.classList.toggle('mirrored', Boolean(clip.mirrored));
   thumbnail.alt = '';
   const title = document.createElement('span');
   title.textContent = clip.title;
